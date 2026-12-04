@@ -1,18 +1,21 @@
 """Send SvitloBot signals from Home Assistant."""
 import asyncio
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import logging
 from time import monotonic
 
 from aiohttp import ClientError, ClientTimeout
-from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
 
-from .const import DELAY, ENTITIES, KEY, VERSION
+from .const import DELAY, DOMAIN, ENTITIES, KEY, VERSION
 from .monitor import Monitor
+
+PLATFORMS = (Platform.BINARY_SENSOR, Platform.SENSOR)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -20,6 +23,10 @@ _LOGGER = logging.getLogger(__name__)
 async def async_setup_entry(hass, entry):
     entities = entry.data[ENTITIES]
     monitor = Monitor(entry.data[DELAY])
+    monitor.total_devices = len(entities)
+    entry.runtime_data = monitor
+    signal = f"{DOMAIN}_{entry.entry_id}"
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     session = async_get_clientsession(hass)
     device_id = sha256(entry.entry_id.encode()).hexdigest()[:8]
     params = {"channel_key": entry.data[KEY], "device": f"ha-{device_id}",
@@ -30,11 +37,14 @@ async def async_setup_entry(hass, entry):
     @callback
     def observe(_event=None):
         states = [hass.states.get(entity) for entity in entities]
+        previous_state = (monitor.confirmed, monitor.available_devices)
         previous_start = monitor.missing_since
         became_available = monitor.observe([
             state.state if state and not state.attributes.get("restored") else None
             for state in states
         ], monotonic())
+        if previous_state != (monitor.confirmed, monitor.available_devices):
+            async_dispatcher_send(hass, signal)
         if became_available:
             entry.async_create_background_task(hass, tick(), "SvitloBot power available")
         if previous_start is None and monitor.missing_since is not None:
@@ -45,7 +55,10 @@ async def async_setup_entry(hass, entry):
             if not running:
                 return
             now = monotonic()
+            previous_power = monitor.confirmed
             action = monitor.due(now)
+            if previous_power != monitor.confirmed:
+                async_dispatcher_send(hass, signal)
             if action is None:
                 return
             monitor.next_request = now + 60
@@ -56,6 +69,9 @@ async def async_setup_entry(hass, entry):
                     allow_redirects=False, timeout=ClientTimeout(total=10),
                 ) as response:
                     if response.status in (200, 202):
+                        monitor.last_success = datetime.now(timezone.utc)
+                        monitor.last_response = {"action": action, "http_status": response.status}
+                        async_dispatcher_send(hass, signal)
                         _LOGGER.debug("SvitloBot accepted %s (HTTP %s)", action, response.status)
                         if action == "channelPingOff" and monitor.confirmed is False:
                             monitor.off_sent = True
@@ -88,4 +104,4 @@ async def async_setup_entry(hass, entry):
 
 
 async def async_unload_entry(hass, entry):
-    return True
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

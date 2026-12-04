@@ -30,5 +30,20 @@
       "single_instance_allowed": "Already configured.",
       "reconfigure_successful": "Settings updated."
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "grid_power": {
+        "name": "Grid power"
+      }
+    },
+    "sensor": {
+      "available_devices": {
+        "name": "Available devices"
+      },
+      "last_successful_ping": {
+        "name": "Last successful ping"
+      }
+    }
   }
 }

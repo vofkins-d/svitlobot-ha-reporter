@@ -69,6 +69,21 @@ class MonitorTests(unittest.TestCase):
         self.assertIsNone(self.m.due(2))
         self.assertEqual(self.m.due(20), "channelPing")
 
+    def test_local_power_and_count_during_server_backoff(self):
+        self.m.retry_after = 1200
+        self.m.observe(["on", "off", None], 0)
+        self.assertEqual((self.m.confirmed, self.m.available_devices, self.m.total_devices), (True, 2, 3))
+        self.m.observe(["unavailable"] * 3, 10)
+        self.assertEqual(self.m.available_devices, 0)
+        self.assertIsNone(self.m.due(309))
+        self.assertIs(self.m.confirmed, True)
+        self.assertIsNone(self.m.due(310))
+        self.assertIs(self.m.confirmed, False)
+        self.m.observe(["off", "unavailable", "unknown"], 311)
+        self.assertEqual((self.m.confirmed, self.m.available_devices), (True, 1))
+        self.m.observe(["unknown", "unavailable", None], 312)
+        self.assertIsNone(self.m.confirmed)
+
     def test_request_spacing(self):
         self.m.observe(["on"], 0)
         self.m.next_request = 60

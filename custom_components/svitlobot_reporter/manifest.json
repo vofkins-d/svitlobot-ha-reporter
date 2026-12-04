@@ -1,0 +1,13 @@
+{
+  "domain": "svitlobot_reporter",
+  "name": "SvitloBot Reporter",
+  "codeowners": [
+    "@vofkins-d"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/vofkins-d/svitlobot-ha-reporter#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/vofkins-d/svitlobot-ha-reporter/issues"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "SvitloBot Reporter",
+  "config": {
+    "step": {
+      "user": {
+        "title": "SvitloBot",
+        "description": "Choose 1 to 5 devices, one entity per device. Each entity must become unavailable when mains power is lost. Avoid bulbs that can be turned off with a wall switch.",
+        "data": {
+          "channel_key": "Channel key",
+          "entities": "Devices to monitor",
+          "delay_minutes": "Outage delay (minutes)"
+        }
+      },
+      "reconfigure": {
+        "title": "SvitloBot",
+        "description": "Choose 1 to 5 devices, one entity per device. Each entity must become unavailable when mains power is lost. Avoid bulbs that can be turned off with a wall switch. Leave the key blank to keep the current one.",
+        "data": {
+          "channel_key": "Channel key",
+          "entities": "Devices to monitor",
+          "delay_minutes": "Outage delay (minutes)"
+        }
+      }
+    },
+    "error": {
+      "required_key": "Enter a channel key.",
+      "required_entities": "Select at least one entity.",
+      "too_many_entities": "Select up to 5 entities."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured.",
+      "reconfigure_successful": "Settings updated."
+    }
+  }
+}

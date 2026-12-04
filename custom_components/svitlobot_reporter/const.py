@@ -1,0 +1,5 @@
+DOMAIN = "svitlobot_reporter"
+KEY = "channel_key"
+ENTITIES = "entities"
+DELAY = "delay_minutes"
+VERSION = "0.1.0"

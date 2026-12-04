@@ -30,5 +30,20 @@
       "single_instance_allowed": "Інтеграцію вже додано.",
       "reconfigure_successful": "Налаштування оновлено."
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "grid_power": {
+        "name": "Живлення від мережі"
+      }
+    },
+    "sensor": {
+      "available_devices": {
+        "name": "Доступні пристрої"
+      },
+      "last_successful_ping": {
+        "name": "Останній успішний пінг"
+      }
+    }
   }
 }

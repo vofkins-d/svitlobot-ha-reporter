@@ -3,6 +3,10 @@
 
 class Monitor:
     def __init__(self, minutes):
+        self.available_devices = None
+        self.total_devices = 0
+        self.last_success = None
+        self.last_response = {}
         self.delay = minutes * 60
         self.missing_since = None
         self.confirmed = None
@@ -11,7 +15,9 @@ class Monitor:
         self.retry_after = 0.0
 
     def observe(self, states, now):
-        if any(state not in (None, "", "unknown", "unavailable") for state in states):
+        self.total_devices = len(states)
+        self.available_devices = sum(state not in (None, "", "unknown", "unavailable") for state in states)
+        if self.available_devices:
             became_available = self.confirmed is not True or self.missing_since is not None
             self.confirmed = True
             self.missing_since = None

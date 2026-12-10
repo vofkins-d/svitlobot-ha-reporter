@@ -1,0 +1,33 @@
+name: "🐛 Bug report"
+description: Report a problem with SvitloBot Reporter.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Українська або English. **Не публікуйте ключ каналу. Never share your Channel Key**, including in logs and screenshots.
+  - type: input
+    attributes:
+      label: "Home Assistant Core version"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "SvitloBot Reporter version"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "What happened and what did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Steps to reproduce"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Relevant logs (remove the Channel Key and personal data)"
+      render: text
+    validations:
+      required: false

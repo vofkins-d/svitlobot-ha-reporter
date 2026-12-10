@@ -1,0 +1,22 @@
+name: "💡 Feature request"
+description: Suggest an improvement to SvitloBot Reporter.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Українська або English. **Не публікуйте ключ каналу. Never share your Channel Key**, including in logs and screenshots.
+  - type: textarea
+    attributes:
+      label: "What problem would this solve?"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "How should it work?"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Alternatives considered"
+    validations:
+      required: false

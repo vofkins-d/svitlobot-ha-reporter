@@ -1,5 +1,7 @@
 # SvitloBot Reporter
 
+![SvitloBot Reporter — Grid power monitoring for Home Assistant](docs/svitlobot-banner.jpg)
+
 [![Latest release](https://img.shields.io/github/v/release/vofkins-d/svitlobot-ha-reporter?label=release)](https://github.com/vofkins-d/svitlobot-ha-reporter/releases/latest)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Home Assistant integration](https://img.shields.io/badge/Home_Assistant-Integration-41BDF5)](https://www.home-assistant.io/)

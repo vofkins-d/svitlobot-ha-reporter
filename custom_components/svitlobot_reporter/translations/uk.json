@@ -10,7 +10,7 @@
           "entities": "Пристрої для моніторингу"
         },
         "data_description": {
-          "channel_key": "<details><summary>Як отримати ключ каналу?</summary><ol><li>Знайдіть у Telegram <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Натисніть кнопку «🔑 Створити свого СвітлоБота».</li></ol></details>"
+          "channel_key": "{help_start}Як отримати ключ каналу?{steps_start}Відкрийте {bot_link} у Telegram.{next_step}Для наявного каналу відкрийте «📊 Статус розгорнутий» і скопіюйте «Ключ каналу». Для нового каналу натисніть «🔑 Створити свого СвітлоБота» й завершіть реєстрацію.{help_end}"
         }
       },
       "reconfigure": {
@@ -21,7 +21,7 @@
           "entities": "Пристрої для моніторингу"
         },
         "data_description": {
-          "channel_key": "<details><summary>Як отримати ключ каналу?</summary><ol><li>Знайдіть у Telegram <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Натисніть кнопку «🔑 Створити свого СвітлоБота».</li></ol></details>"
+          "channel_key": "{help_start}Як отримати ключ каналу?{steps_start}Відкрийте {bot_link} у Telegram.{next_step}Для наявного каналу відкрийте «📊 Статус розгорнутий» і скопіюйте «Ключ каналу». Для нового каналу натисніть «🔑 Створити свого СвітлоБота» й завершіть реєстрацію.{help_end}"
         }
       }
     },

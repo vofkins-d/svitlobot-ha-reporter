@@ -6,6 +6,16 @@ from homeassistant.helpers import selector
 from .const import DOMAIN, ENTITIES, KEY
 
 
+# HA localizes the helper before Markdown rendering. Keep HTML out of ICU messages.
+KEY_HELP_MARKUP = {
+    "help_start": "<details><summary>",
+    "steps_start": "</summary><ol><li>",
+    "bot_link": '<a href="https://telegram.me/SvitloUkraineBot">@SvitloUkraineBot</a>',
+    "next_step": "</li><li>",
+    "help_end": "</li></ol></details>",
+}
+
+
 class SvitlobotFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
@@ -43,4 +53,9 @@ class SvitlobotFlow(config_entries.ConfigFlow, domain=DOMAIN):
             vol.Required(ENTITIES, default=current.get(ENTITIES, [])):
                 selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
         }
-        return self.async_show_form(step_id=step, data_schema=vol.Schema(fields), errors=errors)
+        return self.async_show_form(
+            step_id=step,
+            data_schema=vol.Schema(fields),
+            errors=errors,
+            description_placeholders=KEY_HELP_MARKUP.copy(),
+        )

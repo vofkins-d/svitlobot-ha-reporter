@@ -10,7 +10,7 @@
           "entities": "Devices to monitor"
         },
         "data_description": {
-          "channel_key": "<details><summary>How do I get my channel key?</summary><ol><li>Open the Telegram bot <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Tap “🔑 Створити свого СвітлоБота” (Create your own SvitloBot).</li></ol></details>"
+          "channel_key": "{help_start}How do I get my channel key?{steps_start}Open {bot_link} in Telegram.{next_step}For an existing channel, open “📊 Статус розгорнутий” and copy “Ключ каналу”. For a new channel, tap “🔑 Створити свого СвітлоБота” and complete registration.{help_end}"
         }
       },
       "reconfigure": {
@@ -21,7 +21,7 @@
           "entities": "Devices to monitor"
         },
         "data_description": {
-          "channel_key": "<details><summary>How do I get my channel key?</summary><ol><li>Open the Telegram bot <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Tap “🔑 Створити свого СвітлоБота” (Create your own SvitloBot).</li></ol></details>"
+          "channel_key": "{help_start}How do I get my channel key?{steps_start}Open {bot_link} in Telegram.{next_step}For an existing channel, open “📊 Статус розгорнутий” and copy “Ключ каналу”. For a new channel, tap “🔑 Створити свого СвітлоБота” and complete registration.{help_end}"
         }
       }
     },

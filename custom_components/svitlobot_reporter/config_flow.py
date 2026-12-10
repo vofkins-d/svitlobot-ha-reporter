@@ -3,7 +3,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers import selector
 
-from .const import DELAY, DOMAIN, ENTITIES, KEY
+from .const import DOMAIN, ENTITIES, KEY
 
 
 class SvitlobotFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -29,19 +29,18 @@ class SvitlobotFlow(config_entries.ConfigFlow, domain=DOMAIN):
             elif len(values[ENTITIES]) > 5:
                 errors[ENTITIES] = "too_many_entities"
             if not errors:
-                data = {KEY: key, ENTITIES: values[ENTITIES], DELAY: int(values[DELAY])}
+                data = {KEY: key, ENTITIES: values[ENTITIES]}
                 if step == "reconfigure":
                     return self.async_update_reload_and_abort(self._get_reconfigure_entry(), data_updates=data)
                 return self.async_create_entry(title="SvitloBot", data=data)
         current = {**defaults, **(values or {})}
+        key_field = vol.Required(KEY)
+        if step == "reconfigure":
+            key_field = vol.Optional(KEY, description={"suggested_value": current[KEY]})
         fields = {
-            (vol.Optional(KEY) if defaults else vol.Required(KEY)):
+            key_field:
                 selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
             vol.Required(ENTITIES, default=current.get(ENTITIES, [])):
                 selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
-            vol.Required(DELAY, default=current.get(DELAY, 5)):
-                selector.NumberSelector(selector.NumberSelectorConfig(
-                    min=1, max=1440, step=1, mode=selector.NumberSelectorMode.BOX
-                )),
         }
         return self.async_show_form(step_id=step, data_schema=vol.Schema(fields), errors=errors)

@@ -9,20 +9,20 @@ from aiohttp import ClientError, ClientTimeout
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers.event import async_track_state_change_event, async_track_time_interval
 
-from .const import DELAY, DOMAIN, ENTITIES, KEY, VERSION
+from .const import DOMAIN, ENTITIES, KEY, STATUS_REPORTING, VERSION
 from .monitor import Monitor
 
-PLATFORMS = (Platform.BINARY_SENSOR, Platform.SENSOR)
+PLATFORMS = (Platform.BINARY_SENSOR, Platform.SENSOR, Platform.SWITCH)
 
 _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass, entry):
     entities = entry.data[ENTITIES]
-    monitor = Monitor(entry.data[DELAY])
+    monitor = Monitor(reporting=entry.options.get(STATUS_REPORTING, True))
     monitor.total_devices = len(entities)
     entry.runtime_data = monitor
     signal = f"{DOMAIN}_{entry.entry_id}"
@@ -38,30 +38,23 @@ async def async_setup_entry(hass, entry):
     def observe(_event=None):
         states = [hass.states.get(entity) for entity in entities]
         previous_state = (monitor.confirmed, monitor.available_devices)
-        previous_start = monitor.missing_since
-        became_available = monitor.observe([
+        power_changed = monitor.observe([
             state.state if state and not state.attributes.get("restored") else None
             for state in states
-        ], monotonic())
+        ])
         if previous_state != (monitor.confirmed, monitor.available_devices):
             async_dispatcher_send(hass, signal)
-        if became_available:
-            entry.async_create_background_task(hass, tick(), "SvitloBot power available")
-        if previous_start is None and monitor.missing_since is not None:
-            _LOGGER.debug("All monitored entities unavailable. Outage delay: %s min", entry.data[DELAY])
+        if monitor.reporting and power_changed and monitor.confirmed is not None:
+            entry.async_create_background_task(hass, tick(), "SvitloBot power change")
 
     async def tick(_time=None):
         async with request_lock:
             if not running:
                 return
             now = monotonic()
-            previous_power = monitor.confirmed
-            action = monitor.due(now)
-            if previous_power != monitor.confirmed:
-                async_dispatcher_send(hass, signal)
+            action = monitor.take_request(now)
             if action is None:
                 return
-            monitor.next_request = now + 60
             try:
                 _LOGGER.debug("Sending %s", action)
                 async with session.get(
@@ -73,7 +66,7 @@ async def async_setup_entry(hass, entry):
                         monitor.last_response = {"action": action, "http_status": response.status}
                         async_dispatcher_send(hass, signal)
                         _LOGGER.debug("SvitloBot accepted %s (HTTP %s)", action, response.status)
-                        if action == "channelPingOff" and monitor.confirmed is False:
+                        if action == "channelPingOff":
                             monitor.off_sent = True
                     else:
                         _LOGGER.warning("SvitloBot %s returned HTTP %s", action, response.status)
@@ -91,6 +84,7 @@ async def async_setup_entry(hass, entry):
     @callback
     def start(_event=None):
         if running:
+            entry.async_on_unload(async_dispatcher_connect(hass, f"{signal}_resume", tick))
             entry.async_on_unload(async_track_state_change_event(hass, entities, observe))
             observe()
             entry.async_on_unload(async_track_time_interval(hass, tick, timedelta(seconds=5)))

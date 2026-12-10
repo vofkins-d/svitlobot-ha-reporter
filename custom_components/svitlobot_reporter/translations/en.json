@@ -4,20 +4,24 @@
     "step": {
       "user": {
         "title": "SvitloBot",
-        "description": "Choose 1 to 5 devices, one entity per device. Each entity must become unavailable when mains power is lost. Avoid bulbs that can be turned off with a wall switch.",
+        "description": "Choose 1–5 devices that go offline during a power outage, one entity per device. Avoid bulbs controlled by wall switches and devices that stay online on battery power.",
         "data": {
           "channel_key": "Channel key",
-          "entities": "Devices to monitor",
-          "delay_minutes": "Outage delay (minutes)"
+          "entities": "Devices to monitor"
+        },
+        "data_description": {
+          "channel_key": "<details><summary>How do I get my channel key?</summary><ol><li>Open the Telegram bot <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Tap “🔑 Створити свого СвітлоБота” (Create your own SvitloBot).</li></ol></details>"
         }
       },
       "reconfigure": {
         "title": "SvitloBot",
-        "description": "Choose 1 to 5 devices, one entity per device. Each entity must become unavailable when mains power is lost. Avoid bulbs that can be turned off with a wall switch. Leave the key blank to keep the current one.",
+        "description": "Choose 1–5 devices that go offline during a power outage, one entity per device. Avoid bulbs controlled by wall switches and devices that stay online on battery power.",
         "data": {
           "channel_key": "Channel key",
-          "entities": "Devices to monitor",
-          "delay_minutes": "Outage delay (minutes)"
+          "entities": "Devices to monitor"
+        },
+        "data_description": {
+          "channel_key": "<details><summary>How do I get my channel key?</summary><ol><li>Open the Telegram bot <a href=\"https://telegram.me/SvitloUkraineBot\">@SvitloUkraineBot</a>.</li><li>Tap “🔑 Створити свого СвітлоБота” (Create your own SvitloBot).</li></ol></details>"
         }
       }
     },
@@ -43,6 +47,11 @@
       },
       "last_successful_ping": {
         "name": "Last successful ping"
+      }
+    },
+    "switch": {
+      "status_reporting": {
+        "name": "Status reporting"
       }
     }
   }
